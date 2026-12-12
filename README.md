@@ -19,7 +19,16 @@ py -3.11 -m venv .venv
 .\.venv\Scripts\python -m pip install -r requirements.txt
 ```
 
-Coloque os pesos em `modelos\`: https://dl.fbaipublicfiles.com/segment_anything/sam_vit_b_01ec64.pth
+### Baixar o modelo
+
+Os pesos do SAM (375 MB) não estão no repositório, porque passam do limite de 100 MB do GitHub. Baixe e coloque em `modelos\`:
+
+```powershell
+New-Item -ItemType Directory -Force modelos
+Invoke-WebRequest https://dl.fbaipublicfiles.com/segment_anything/sam_vit_b_01ec64.pth -OutFile modelos\sam_vit_b_01ec64.pth
+```
+
+Ou baixe pelo navegador: https://dl.fbaipublicfiles.com/segment_anything/sam_vit_b_01ec64.pth
 
 ## Arquivos
 
@@ -27,7 +36,7 @@ Coloque os pesos em `modelos\`: https://dl.fbaipublicfiles.com/segment_anything/
 |---|---|
 | `contar_celulas.py` | Segmenta e conta as células de uma imagem |
 | `dados\images\` | Imagem de exemplo (conjunto BBBC039) |
-| `modelos\` | Pesos do SAM ViT-B |
+| `modelos\` | Pesos do SAM ViT-B (baixar à parte, veja acima) |
 | `resultados\` | Imagem com as células contadas |
 
 ## Referências
